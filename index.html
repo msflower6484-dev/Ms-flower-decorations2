@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MS Flower Decorations</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Open Graph Meta Tags for Facebook -->
+  <meta property="og:title" content="MS Flower Decorations" />
+  <meta property="og:description" content="Making Every Celebration Bloom Beautifully 🌸" />
+  <meta property="og:image" content="https://i.ibb.co/hxNYntvF/20251015-124231.jpg" />
+  <meta property="og:url" content="https://yourwebsite.com" />
+  <meta property="og:type" content="website" />
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0; padding: 0;
+      background: #fffafc;
+      color: #333;
+    }
+    /* Header */
+    header {
+      background-image: url('https://i.ibb.co/hxNYntvF/20251015-124231.jpg');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      text-align: center;
+      padding: 6rem 1rem 4rem;
+      position: relative;
+    }
+    header::after {
+      content: "";
+      position: absolute; top:0; left:0; width:100%; height:100%;
+      background: rgba(0,0,0,0.4);
+    }
+    header h1, header p {
+      position: relative;
+      z-index: 2;
+    }
+    header h1 { font-size: 2.3rem; font-weight: 700; }
+    header p { font-size: 1.1rem; }
+
+    /* Slider */
+    .slider {
+      position: relative;
+      max-width: 1200px;
+      margin: 2rem auto;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      height: 420px;
+    }
+    .slider img {
+      position: absolute;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+    .slider img.active { opacity: 1; }
+    @media(max-width:600px){ .slider { height: 250px; } }
+
+    /* Ad Container */
+    .ad-container { text-align:center; margin:1rem auto; }
+
+    /* About */
+    #about {
+      text-align: center; padding: 3rem 1rem;
+    }
+    #about h2 {
+      color: #d63384; font-size: 2rem;
+    }
+    #about p {
+      max-width: 800px; margin:auto;
+      text-align: justify; line-height: 1.8;
+    }
+    #moreText { display:none; }
+    .read-btn {
+      background:#ffd700;
+      color:#d63384;
+      border:none;
+      border-radius: 25px;
+      padding: 0.5rem 1.2rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    /* Gallery */
+    #gallery {
+      text-align: center; padding: 3rem 1rem;
+    }
+    .gallery-btn {
+      background: #ff69b4;
+      color: white;
+      border:none;
+      border-radius: 30px;
+      padding: 0.8rem 2rem;
+      font-size: 1.1rem;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    .gallery-options {
+      display: none;
+      flex-wrap: wrap;
+      justify-content:center;
+      gap: 0.5rem;
+      margin-top:1.5rem;
+      opacity:0;
+      transform: scaleY(0);
+      transition: all 0.4s ease;
+    }
+    .gallery-options.show {
+      display: flex;
+      opacity:1;
+      transform: scaleY(1);
+    }
+    .gallery-options button {
+      background:#ffd700;
+      color:#d63384;
+      border:none;
+      border-radius: 25px;
+      padding: 0.6rem 1.4rem;
+      cursor:pointer;
+      font-weight:600;
+    }
+    .gallery {
+      display:none;
+      grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+      gap: 1rem;
+      margin-top:1.5rem;
+      max-width: 1100px;
+      margin-inline: auto;
+    }
+    .gallery img, .gallery iframe {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 15px;
+      cursor:pointer;
+      transition: transform 0.3s;
+    }
+    .gallery img:hover, .gallery iframe:hover {
+      transform: scale(1.05);
+    }
+
+    #modal {
+      display: none;
+      position: fixed; top:0; left:0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+    #modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+    }
+
+    /* Contact */
+    #contact {
+      text-align: center; padding: 3rem 1rem;
+    }
+    .contact-info a {
+      color: #d63384;
+      text-decoration:none;
+      font-weight: 600;
+    }
+    .social-buttons a {
+      display: inline-block;
+      background: #ffd700;
+      color: #d63384;
+      padding: 0.6rem 1.4rem;
+      border-radius: 25px;
+      margin: 0.3rem;
+      font-weight: 600;
+    }
+    .social-buttons a:hover {
+      background: #ff69b4;
+      color: white;
+    }
+
+    /* Footer */
+    footer {
+      text-align:center;
+      padding: 1rem;
+      background: #fff0f5;
+      color: #d63384;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>MS Flower Decorations</h1>
+  <p>Making Every Celebration Bloom Beautifully 🌸</p>
+</header>
+
+<!-- Slider -->
+<section>
+  <div class="slider" id="slider">
+    <img src="https://i.ibb.co/G4H5NJNc/20251016-183025.jpg" class="active" />
+    <img src="https://i.ibb.co/p6q8L5Gp/20251016-183535.jpg" />
+    <img src="https://i.ibb.co/NnnGRRPY/20251016-183640.jpg" />
+    <img src="https://i.ibb.co/TMsRFSKc/20251016-183828.jpg" />
+    <img src="https://i.ibb.co/4wpPHBh1/20251016-184336.jpg" />
+  </div>
+</section>
+
+<!-- Ads -->
+<div class="ad-container">
+  <script type="text/javascript">
+    atOptions = { 'key':'09e62505844e778e4d07c5874e279684', 'format':'iframe', 'height':50, 'width':320, 'params':{}};
+  </script>
+  <script type="text/javascript" src="//www.highperformanceformat.com/09e62505844e778e4d07c5874e279684/invoke.js"></script>
+</div>
+
+<!-- About -->
+<section id="about">
+  <h2>About Us</h2>
+  <p>
+    At <strong>MS Flower Decoration</strong>, we create memories that bloom forever.
+    <span id="dots">...</span>
+    <span id="moreText"> Based in Mumbai, we have been adding beauty and color to celebrations for over 15 years. From grand weddings to birthdays, our team ensures each decoration is perfect and elegant.</span>
+  </p>
+  <button class="read-btn" onclick="toggleRead()">Read More</button>
+</section>
+
+<!-- More Ads -->
+<div class="ad-container">
+  <script type="text/javascript">
+    atOptions = { 'key':'09e62505844e778e4d07c5874e279684', 'format':'iframe', 'height':50, 'width':320, 'params':{}};
+  </script>
+  <script type="text/javascript" src="//www.highperformanceformat.com/09e62505844e778e4d07c5874e279684/invoke.js"></script>
+</div>
+
+<!-- Gallery -->
+<section id="gallery">
+  <h2>Gallery</h2>
+  <button class="gallery-btn" onclick="toggleGallery()">🌸 Click Here 🌸</button>
+
+  <div class="gallery-options" id="galleryOptions">
+    <button onclick="showCategory('stage')">Wedding Stage</button>
+    <button onclick="showCategory('vidhi')">Wedding Vidhi</button>
+    <button onclick="showCategory('gate')">Wedding Gate</button>
+    <button onclick="showCategory('haldi')">Haldi Decor</button>
+    <button onclick="showCategory('birthday')">Birthday Decor</button>
+    <button onclick="showCategory('anniversary')">Anniversary Decor</button>
+    <button onclick="showCategory('office')">Office Decor</button>
+    <button onclick="showCategory('home')">Home Decor</button>
+    <button onclick="showCategory('video1')">Video 1</button>
+    <button onclick="showCategory('video2')">Video 2</button>
+    <button onclick="showCategory('video3')">Video 3</button>
+    <button onclick="showCategory('video4')">Video 4</button>
+  </div>
+
+  <div class="gallery" id="galleryContainer"></div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact-info">
+    <p>📞 Phone: <a href="tel:8828262127">8828262127</a></p>
+    <p>📧 Email: <a href="mailto:msflower6484@gmail.com">msflower6484@gmail.com</a></p>
+    <p>📍 Address: Juhu, Mumbai, Maharashtra, India</p>
+  </div>
+
+  <div class="social-buttons">
+    <a href="https://www.facebook.com/share/1CSUWgzrkA/" target="_blank">🌸 Facebook</a>
+    <a href="https://share.google/Eeevo7eRZV7fHoaYV" target="_blank">💐 Google</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  &copy; 2025 MS Flower Decorations | Designed with Love 🌸
+</footer>
+
+<!-- Modal -->
+<div id="modal" onclick="this.style.display='none'">
+  <img id="modalImg" />
+</div>
+
+<script>
+  /* Slider */
+  let currentSlide = 0;
+  const slides = document.querySelectorAll("#slider img");
+  setInterval(() => {
+    slides.forEach(i => i.classList.remove("active"));
+    slides[currentSlide].classList.add("active");
+    currentSlide = (currentSlide + 1) % slides.length;
+  }, 3000);
+
+  /* Read More */
+  function toggleRead() {
+    let dots = document.getElementById("dots");
+    let more = document.getElementById("moreText");
+    let btn = document.querySelector(".read-btn");
+    if (dots.style.display === "none") {
+      dots.style.display = "inline";
+      more.style.display = "none";
+      btn.textContent = "Read More";
+    } else {
+      dots.style.display = "none";
+      more.style.display = "inline";
+      btn.textContent = "Read Less";
+    }
+  }
+
+  /* Gallery */
+  const galleryData = {
+    stage: [
+      "https://i.ibb.co/4ZxyFkQF/20251016-220812.jpg",
+      "https://i.ibb.co/9JBfBkt/20251016-221008.jpg",
+      "https://i.ibb.co/rfXHNJsp/20251016-221058.jpg",
+      "https://i.ibb.co/zHCpz5zy/20251016-221130.jpg",
+      "https://i.ibb.co/6JtF2Kd6/20251016-221213.jpg"
+    ],
+    vidhi: [
+      "https://i.ibb.co/YFsDmMwC/20251016-222124.jpg",
+      "https://i.ibb.co/Pv3R19sS/20251016-222203.jpg",
+      "https://i.ibb.co/SDrmzYQY/20251016-222247.jpg",
+      "https://i.ibb.co/Hpd4VWby/20251016-222314.jpg",
+      "https://i.ibb.co/rGwzsSW8/20251016-222345.jpg"
+    ],
+    gate: [
+      "https://i.ibb.co/1f1HY0TW/20251016-190732.jpg",
+      "https://i.ibb.co/k2Hj573p/20251016-190829.jpg",
+      "https://i.ibb.co/RG2yp70s/20251016-190925.jpg",
+      "https://i.ibb.co/3y4XGxwS/20251016-191044.jpg",
+      "https://i.ibb.co/S4WhwN9T/20251016-191311.jpg"
+    ],
+    haldi: [
+      "https://i.ibb.co/5WZcxwQD/20251016-230054.jpg",
+      "https://i.ibb.co/LDYY5Zvj/20251016-230128.jpg",
+      "https://i.ibb.co/8nSVX342/20251016-230234.jpg",
+      "https://i.ibb.co/fdfN63xd/20251016-230312.jpg",
+      "https://i.ibb.co/PGNn8qYR/20251016-230341.jpg"
+    ],
+    birthday: [
+      "https://i.ibb.co/C37qGkMj/20251016-231634.jpg",
+      "https://i.ibb.co/mpLSZJT/20251016-231946.jpg",
+      "https://i.ibb.co/3Yv6Htks/20251016-232032.jpg",
+      "https://i.ibb.co/VWHbfHcx/20251016-232103.jpg",
+      "https://i.ibb.co/zW3xNJ5p/20251016-232128.jpg"
+    ],
+    anniversary: [
+      "https://i.ibb.co/RGZJXb5d/20251016-233500.jpg",
+      "https://i.ibb.co/QFsJL0sd/20251016-233536.jpg",
+      "https://i.ibb.co/zVBPb1nV/20251016-233620.jpg",
+      "https://i.ibb.co/DqBfz4B/20251016-233703.jpg",
+      "https://i.ibb.co/2YF640c1/20251016-233732.jpg"
+    ],
+    office: [
+      "https://i.ibb.co/tpJspJJj/20251017-092405.jpg",
+      "https://i.ibb.co/N6sDd740/20251017-092457.jpg",
+      "https://i.ibb.co/qLnrwqwC/20251017-092549.jpg",
+      "https://i.ibb.co/xS4WHL3D/20251017-092632.jpg",
+      "https://i.ibb.co/k6xNszZ6/20251017-092710.jpg"
+    ],
+    home: [
+      "https://i.ibb.co/4wxLmwpG/20251017-090754.jpg",
+      "https://i.ibb.co/h1D5Y00q/20251017-090953.jpg",
+      "https://i.ibb.co/Pztr1ch4/20251017-091048.jpg",
+      "https://i.ibb.co/8LP1Jyvc/20251017-091126.jpg",
+      "https://i.ibb.co/qMpnjnHV/20251017-091158.jpg"
+    ],
+    video1: [ "https://www.youtube.com/embed/9UX8Ivk0-WY" ],
+    video2: [ "https://www.youtube.com/embed/5HvCh_ZfATo" ],
+    video3: [ "https://www.youtube.com/embed/pM1ov58pfuo" ],
+    video4: [ "https://www.youtube.com/embed/w9-WTiPEi38" ]
+  };
+
+  function toggleGallery() {
+    const opt = document.getElementById('galleryOptions');
+    opt.classList.toggle('show');
+    opt.style.display = opt.classList.contains('show') ? 'flex' : 'none';
+  }
+
+  function showCategory(cat) {
+    const container = document.getElementById('galleryContainer');
+    container.innerHTML = '';
+    container.style.display = 'grid';
+    galleryData[cat].forEach(url => {
+      if(url.includes('youtube')){
+        const iframe = document.createElement('iframe');
+        iframe.src = url;
+        iframe.allowFullscreen = true;
+        iframe.style.aspectRatio = '9/16';
+        container.appendChild(iframe);
+      } else {
+        const img = document.createElement('img');
+        img.src = url;
+        img.onclick = () => openModal(url);
+        container.appendChild(img);
+      }
+    });
+  }
+
+  function openModal(url) {
+    document.getElementById('modal').style.display = 'flex';
+    document.getElementById('modalImg').src = url;
+  }
+</script>
+
+</body>
+</html>
